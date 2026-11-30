@@ -1,0 +1,99 @@
+/* Rules the Dec 2022 site injected at runtime that are not in the two captured stylesheets,
+   plus the few additions ChatGPT Legacy needs (model picker, API key form, plan notice). */
+
+/* react-scroll-to-bottom@4.2.0 runtime styles */
+.react-scroll-to-bottom--css-zndnm-79elbk { position: relative; }
+.react-scroll-to-bottom--css-zndnm-1n7m0yu { height: 100%; overflow-y: auto; width: 100%; }
+
+/* styled-components from /auth/login (build Yu1cjXiOU6DHQGa1VJ8ip, Dec 1 2022).
+   Added: white text in dark mode and a max-width so the 24rem column fits phones. */
+.dRJcBi { display: flex; height: 100%; width: 100%; flex-direction: column; align-items: center; justify-content: center; background-color: rgb(247 247 248); }
+.dark .AuthPage-sc-1h33emj-0 { background-color: rgb(52 53 65); color: rgb(255 255 255); }
+.ccUOIt { display: flex; width: 24rem; max-width: calc(100% - 2rem); flex-direction: column; align-items: center; justify-content: center; }
+.ddPTvX { margin-bottom: 1.25rem; }
+.excuTy { pointer-events: none; position: fixed; top: 0.5rem; z-index: 10; display: flex; width: 100%; justify-content: center; padding-left: 0.5rem; padding-right: 0.5rem; }
+
+/* Tailwind utilities used by the dialogs that this build did not compile */
+.z-50 { z-index: 50; }
+.flex-row-reverse { flex-direction: row-reverse; }
+.bg-red-500\/80 { background-color: rgb(239 68 68 / 0.8); }
+@media (min-width: 640px) {
+  .sm\:items-start { align-items: flex-start; }
+}
+
+/* Clickable Examples, with the hover colors ChatGPT gave them from Dec 15, 2022 on */
+.legacy-example { cursor: pointer; }
+.legacy-example:hover { background-color: rgb(217 217 227); }
+.dark .legacy-example:hover { background-color: rgb(32 33 35); }
+.legacy-example:focus-visible { outline: 2px solid rgb(16 163 127); outline-offset: 2px; }
+
+/* "Unofficial fan project" note under the login buttons */
+.legacy-disclaimer { margin-top: 2rem; font-size: 0.75rem; line-height: 1rem; color: rgb(142 142 160); text-align: center; }
+
+/* Links styled as buttons keep the button cursor */
+a.btn { cursor: pointer; }
+
+/* Account picture: next/image rendered a 30x30 intrinsic image */
+.legacy-avatar { position: relative; display: block; width: 30px; height: 30px; overflow: hidden; }
+.legacy-avatar img { width: 30px; height: 30px; object-fit: cover; }
+
+/* API key and feedback inputs, in the @tailwindcss/forms look of the period */
+.legacy-input {
+  width: 100%;
+  border-radius: 0.375rem;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: rgb(52 53 65);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+.legacy-input:focus { border-color: rgb(16 163 127); outline: none; box-shadow: 0 0 0 1px rgb(16 163 127); }
+.dark .legacy-input { border-color: rgba(32, 33, 35, 0.5); background-color: rgb(64 65 79); color: #fff; }
+.legacy-textarea { display: block; resize: none; }
+.legacy-edit { width: 100%; outline: none; }
+
+.legacy-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  color: rgb(64 65 79);
+  cursor: pointer;
+}
+.dark .legacy-check { color: rgb(217 217 227); }
+.legacy-check input { color: rgb(16 163 127); border-radius: 0.25rem; }
+
+/* Model picker */
+.legacy-model-list { max-height: 20rem; overflow-y: auto; margin: 0 -0.5rem; }
+.legacy-model-group {
+  padding: 0.75rem 0.5rem 0.25rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: rgb(142 142 160);
+}
+.legacy-model-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border-radius: 0.375rem;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+.legacy-model-option:hover { background-color: rgb(247 247 248); }
+.dark .legacy-model-option:hover { background-color: rgb(52 53 65); }
+.legacy-model-option input { margin-top: 0.25rem; color: rgb(16 163 127); }
+
+/* "Using ChatGPT plan" notice required next to the model selector for ChatGPT plan usage */
+.legacy-plan-notice {
+  padding: 0 1.25rem 1rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  color: rgba(255, 255, 255, 0.5);
+}
+.legacy-plan-notice a:hover { color: #fff; }

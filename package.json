@@ -1,0 +1,33 @@
+{
+  "name": "chatgpt-legacy",
+  "version": "1.0.0",
+  "description": "The Nov 30, 2022 ChatGPT interface, powered by Sign in with ChatGPT or an OpenAI API key",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js --open",
+    "dev": "node server/index.js",
+    "build": "node scripts/copy-vendor.js",
+    "test": "node --test \"test/*.test.js\"",
+    "mock": "node scripts/mock-openai.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dan2756/chatgpt-legacy.git"
+  },
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/dan2756/chatgpt-legacy/issues"
+  },
+  "homepage": "https://github.com/dan2756/chatgpt-legacy#readme",
+  "dependencies": {
+    "@highlightjs/cdn-assets": "^11.11.1",
+    "dompurify": "3.4.18",
+    "marked": "^15.0.12"
+  },
+  "bin": {
+    "chatgpt-legacy": "server/index.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
