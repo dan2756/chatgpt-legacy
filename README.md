@@ -4,13 +4,15 @@ ChatGPT as it looked on launch day, November 30, 2022, connected to today's mode
 
 The interface is rebuilt from the real launch-week site: its stylesheets, page structure, icons and wording. You chat with current models, or pick older ones, through your own OpenAI account.
 
+**Try it: [chatgpt-legacy.vercel.app](https://chatgpt-legacy.vercel.app)**
+
 > Unofficial fan project for ChatGPT's fourth birthday. Not affiliated with or endorsed by OpenAI.
 
 ## Two ways to use it
 
 | | Website | Desktop app |
 | --- | --- | --- |
-| How | Open the hosted site | `npx github:dan2756/chatgpt-legacy --open` |
+| How | Open [chatgpt-legacy.vercel.app](https://chatgpt-legacy.vercel.app) | `npx github:dan2756/chatgpt-legacy --open` |
 | Sign in with ChatGPT (uses your ChatGPT plan) | No | Yes |
 | OpenAI API key | Yes | Yes |
 
