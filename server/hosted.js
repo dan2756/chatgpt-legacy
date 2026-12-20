@@ -13,7 +13,12 @@ function parseCookies(req) {
   const out = {};
   for (const part of String(req.headers.cookie || '').split(';')) {
     const i = part.indexOf('=');
-    if (i > 0) out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    if (i <= 0) continue;
+    try {
+      out[part.slice(0, i).trim()] = decodeURIComponent(part.slice(i + 1).trim());
+    } catch {
+      // A malformed value is treated as missing so one bad cookie cannot 502 the request.
+    }
   }
   return out;
 }
@@ -27,8 +32,12 @@ function cookie(name, value, maxAge) {
   return `${name}=${encodeURIComponent(value)}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
 }
 
-const sameString = (a, b) => typeof a === 'string' && typeof b === 'string' && a.length === b.length
-  && crypto.timingSafeEqual(Buffer.from(a), Buffer.from(b));
+function sameString(a, b) {
+  if (typeof a !== 'string' || typeof b !== 'string') return false;
+  const left = Buffer.from(a);
+  const right = Buffer.from(b);
+  return left.length === right.length && crypto.timingSafeEqual(left, right);
+}
 
 export function hostedDeployment(secret = process.env.SESSION_SECRET) {
   if (!secret || secret.length < 32) throw new Error('SESSION_SECRET must be set to at least 32 characters');

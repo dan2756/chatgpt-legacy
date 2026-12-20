@@ -62,6 +62,19 @@ test('API calls need the CSRF header to match the cookie', async () => {
   assert.equal((await b.call('/api/session', { headers: { 'x-legacy-csrf': 'wrong' } })).status, 403);
 });
 
+test('malformed cookies and CSRF headers are rejected without crashing', async () => {
+  const login = await fetch(base + '/auth/login', { headers: { cookie: 'legacy_csrf=%' }, redirect: 'manual' });
+  assert.equal(login.status, 200);
+  assert.match(await login.text(), /"view":"login"/);
+
+  const b = browser();
+  const { csrf } = await openLogin(b);
+  const unicode = 'é'.repeat(csrf.length);
+  assert.equal(unicode.length, csrf.length);
+  assert.notEqual(Buffer.byteLength(unicode), Buffer.byteLength(csrf));
+  assert.equal((await b.call('/api/session', { headers: { 'x-legacy-csrf': unicode } })).status, 403);
+});
+
 test('an API key signs in through an encrypted cookie and chats', async () => {
   const b = browser();
   const { csrf } = await openLogin(b);
