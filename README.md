@@ -109,7 +109,7 @@ Known differences:
 ## Development
 
 ```sh
-npm test           # 18 tests: model routing, both sign-in modes, cookie encryption, CSRF and host checks
+npm test           # 20 tests: model routing, both sign-in modes, cookie encryption, CSRF and host checks
 npm run mock       # a fake OpenAI API on 127.0.0.1:4010
 CHATGPT_LEGACY_API_BASE=http://127.0.0.1:4010/v1 npm run dev
 ```

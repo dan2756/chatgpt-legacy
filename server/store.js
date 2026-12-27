@@ -15,7 +15,8 @@ export async function readJson(name, fallback = null) {
   try {
     return JSON.parse(await fs.readFile(path.join(DATA_DIR, name), 'utf8'));
   } catch (err) {
-    if (err.code === 'ENOENT') return fallback;
+    // Missing or truncated files should look logged-out, not take down every page.
+    if (err.code === 'ENOENT' || err instanceof SyntaxError) return fallback;
     throw err;
   }
 }
