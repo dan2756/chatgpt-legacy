@@ -61,3 +61,19 @@ test('the page token unlocks the API', async () => {
   const chat = await fetch(`${BASE}/chat`, { redirect: 'manual' });
   assert.equal(chat.headers.get('location'), '/auth/login');
 });
+
+test('a corrupt credentials file still serves the login page', async () => {
+  await fs.writeFile(path.join(home, 'credentials.json'), '{not json');
+  try {
+    const login = await fetch(`${BASE}/auth/login`);
+    assert.equal(login.status, 200);
+    const html = await login.text();
+    assert.match(html, /"view":"login"/);
+    const csrf = JSON.parse(html.match(/<script type="application\/json" id="bootstrap">(.*?)<\/script>/)[1]).csrf;
+    const session = await fetch(`${BASE}/api/session`, { headers: { 'x-legacy-csrf': csrf } });
+    assert.equal(session.status, 200);
+    assert.deepEqual(await session.json(), { authenticated: false });
+  } finally {
+    await fs.rm(path.join(home, 'credentials.json'), { force: true });
+  }
+});
